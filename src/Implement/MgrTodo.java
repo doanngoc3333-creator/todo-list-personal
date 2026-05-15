@@ -6,12 +6,21 @@ import java.util.List;
 import Interface.TodoItem;
 import java.time.LocalDate;
 class MgrTodo { // cai nay la list work
-    List<TodoItem> todoList = new ArrayList<>();
-    List<TodoItem> trash = new ArrayList<>();
+    private static final MgrTodo INSTANCE =  new MgrTodo();
+
+    private final List<TodoItem> todoList = new ArrayList<>();
+    private final List<TodoItem> trash = new ArrayList<>();
+
+    private MgrTodo(){}
+
+    public static MgrTodo getInstance(){
+        return INSTANCE;
+    }
     public List<TodoItem> getTodoList() {
         return todoList;
     }
     public List<TodoItem> getTrash (){ return trash;}
+
     public void addTodo(String text,Priority P,LocalDate dueDate){
         todoList.add(new Task(text,false,P,dueDate)); // goi constructor ra
     }

@@ -75,7 +75,7 @@ public static void renderBin(JPanel panel,MgrTodo todo) {
     public static void main(String [] args){
         SwingUtilities.invokeLater(() -> {
             // Model + storage
-            MgrTodo todo = new MgrTodo();
+            MgrTodo todo = MgrTodo.getInstance();
             fileText storage = new fileText();
             storage.loadfromFILE(todo);
 
